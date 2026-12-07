@@ -58,6 +58,21 @@ services:
     networks:
       - app-net
 
+# ______MongoDB________
+  mongo:
+    image: mongo:latest
+    container_name: contenedor-smartruta-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${SHARED_DB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${SHARED_DB_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME}
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app-net
+
   # ------ Init: descarga el bundle de CA de RDS (se ejecuta y termina) -----
   rds-cert:
     image: curlimages/curl:latest
@@ -83,7 +98,7 @@ services:
       - dbgate_data:/root/.dbgate
       - rds_certs:/certs:ro
     environment:
-      CONNECTIONS: mysql,postgres,mariadb,redis,rds
+      CONNECTIONS: mysql,postgres,mariadb,redis,mongo,rds
       USE_SSL_rds: "1"
       SSL_CA_FILE_rds: /certs/rds-ca.pem
       SSL_REJECT_UNAUTHORIZED_rds: "1"
@@ -115,6 +130,13 @@ services:
       SERVER_redis: redis
       PORT_redis: 6379
 
+      LABEL_mongo: MongoDB
+      ENGINE_mongo: mongo@dbgate-plugin-mongo
+      SERVER_mongo: mongo
+      PORT_mongo: 27017
+      USER_mongo: ${SHARED_DB_USER}
+      PASSWORD_mongo: ${SHARED_DB_PASSWORD}
+
       # AWS RDS ----------------------------------
       LABEL_rds: AWS RDS
       ENGINE_rds: mysql@dbgate-plugin-mysql   
@@ -132,6 +154,8 @@ services:
       mariadb:
         condition: service_started
       redis:
+        condition: service_started
+      mongo:
         condition: service_started
       rds-cert:
         condition: service_completed_successfully
@@ -164,5 +188,6 @@ volumes:
   postgres_data:
   mariadb_data:
   redis_data:
+  mongo_data:
   dbgate_data:
   rds_certs:
