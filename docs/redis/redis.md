@@ -2,6 +2,8 @@
 
 Guía detallada para el despliegue del contenedor Docker de **Redis**.
 
+> Comandos, variables de entorno, scripts y acceso desde DbGate: [`comandos.md`](comandos.md).
+
 ---
 
 ## 1. Despliegue con Dockerfile
@@ -19,7 +21,7 @@ docker volume create redis_data
 
 ### 1.2. Construir la imagen Docker
 
-Construye la imagen personalizada a partir del archivo [`Docker/redis/Dockerfile`](file:///home/manuel/Escritorio/IABD2026/Negocio_SBD/Docker/redis/Dockerfile):
+Construye la imagen personalizada a partir del archivo [`Docker/redis/Dockerfile`](../../Docker/redis/Dockerfile):
 
 ```bash
 docker build -t smartruta-redis ./redis

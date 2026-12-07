@@ -1,6 +1,8 @@
 # Despliegue y Análisis de Datos: MariaDB
 
-Guía detallada para el despliegue del contenedor Docker de **MariaDB** y especificación del informe analítico [`mariadb.json`](file:///home/manuel/Escritorio/IABD2026/Negocio_SBD/json_info).
+Guía detallada para el despliegue del contenedor Docker de **MariaDB** y especificación del informe analítico `mariadb.json`, que se genera en `json_reports/`.
+
+> Comandos, variables de entorno y acceso desde DbGate: [`comandos.md`](comandos.md).
 
 ---
 
@@ -24,7 +26,7 @@ docker volume create mariadb_data
 
 ### 1.2. Construir la imagen Docker
 
-Construye la imagen personalizada a partir del archivo [`Docker/mariadb/Dockerfile`](file:///home/manuel/Escritorio/IABD2026/Negocio_SBD/Docker/mariadb/Dockerfile):
+Construye la imagen personalizada a partir del archivo [`Docker/mariadb/Dockerfile`](../../Docker/mariadb/Dockerfile):
 
 ```bash
 docker build -t smartruta-mariadb ./mariadb

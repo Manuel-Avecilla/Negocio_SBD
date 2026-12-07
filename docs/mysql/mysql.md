@@ -1,6 +1,8 @@
 # Despliegue y Análisis de Datos: MySQL
 
-Guía detallada para el despliegue del contenedor Docker de **MySQL** y especificación del informe analítico [`mysql.json`](file:///home/manuel/Escritorio/IABD2026/Negocio_SBD/json_info).
+Guía detallada para el despliegue del contenedor Docker de **MySQL** y especificación del informe analítico `mysql.json`, que se genera en `json_reports/`.
+
+> Comandos, variables de entorno y acceso desde DbGate: [`comandos.md`](comandos.md).
 
 ---
 
@@ -24,7 +26,7 @@ docker volume create mysql_data
 
 ### 1.2. Construir la imagen Docker
 
-Construye la imagen personalizada a partir del archivo [`Docker/mysql/Dockerfile`](file:///home/manuel/Escritorio/IABD2026/Negocio_SBD/Docker/mysql/Dockerfile):
+Construye la imagen personalizada a partir del archivo [`Docker/mysql/Dockerfile`](../../Docker/mysql/Dockerfile):
 
 ```bash
 docker build -t smartruta-mysql ./mysql

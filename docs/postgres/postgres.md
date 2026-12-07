@@ -1,6 +1,8 @@
 # Despliegue y Análisis de Datos: PostgreSQL
 
-Guía detallada para el despliegue del contenedor Docker de **PostgreSQL** y especificación del informe analítico [`postgress.json`](file:///home/manuel/Escritorio/IABD2026/Negocio_SBD/json_info).
+Guía detallada para el despliegue del contenedor Docker de **PostgreSQL** y especificación del informe analítico `postgress.json`, que se genera en `json_reports/`.
+
+> Comandos, variables de entorno y acceso desde DbGate: [`comandos.md`](comandos.md).
 
 ---
 
@@ -24,7 +26,7 @@ docker volume create postgres_data
 
 ### 1.2. Construir la imagen Docker
 
-Construye la imagen personalizada a partir del archivo [`Docker/postgres/Dockerfile`](file:///home/manuel/Escritorio/IABD2026/Negocio_SBD/Docker/postgres/Dockerfile):
+Construye la imagen personalizada a partir del archivo [`Docker/postgres/Dockerfile`](../../Docker/postgres/Dockerfile):
 
 ```bash
 docker build -t smartruta-postgres ./postgres
